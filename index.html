@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Find My Fitness</title>
+<meta name="claude:search" content="Find My Fitness is a mobile-style fitness partner matching app, like Tinder for gym partners. A short survey captures goals, level, schedule and activities, then it ranks your most compatible partners, lets you connect and chat. Purple, black and white design with a kettlebell logo.">
+<style>
+:root{--bg:#fff;--fg:#0b0b0f;--mut:#6b6b78;--card:#f4f1fa;--line:#e5e0f0;--p:#7c3aed;--p2:#a855f7;--on:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b0b0f;--fg:#fff;--mut:#a09db0;--card:#17151f;--line:#2a2736}}
+:root[data-theme="dark"]{--bg:#0b0b0f;--fg:#fff;--mut:#a09db0;--card:#17151f;--line:#2a2736}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+#app{height:100%;display:flex;flex-direction:column;max-width:480px;margin:0 auto}
+.scroll{flex:1;overflow-y:auto;padding:16px 18px 24px}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+h1{font-size:28px;line-height:1.15;margin:8px 0 6px;letter-spacing:-.5px}
+p.sub{color:var(--mut);margin:0 0 18px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:900;font-size:20px;letter-spacing:-.5px;font-style:italic}
+.logo svg{width:26px;height:26px}
+.bar{height:5px;background:var(--line);border-radius:9px;margin:6px 0 14px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--p),var(--p2));transition:width .3s}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt{padding:14px 12px;border:2px solid var(--line);border-radius:16px;background:var(--card);text-align:left;font-weight:600;display:flex;flex-direction:column;gap:4px;min-height:74px}
+.opt small{font-weight:400;color:var(--mut)}
+.opt .e{font-size:22px}
+.opt.on{border-color:var(--p);background:color-mix(in srgb,var(--p) 14%,var(--card))}
+.opts.one{grid-template-columns:1fr}
+.cta{width:100%;padding:16px;border-radius:16px;background:var(--fg);color:var(--bg);font-weight:700;font-size:16px}
+.cta.p{background:linear-gradient(90deg,var(--p),var(--p2));color:#fff}
+.cta:disabled{opacity:.35}
+.foot{padding:10px 18px 14px;display:flex;gap:10px}
+.back{padding:16px 18px;border-radius:16px;border:2px solid var(--line);font-weight:700}
+input.txt{width:100%;padding:15px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--fg);font:inherit;font-size:16px}
+.grid{display:grid;grid-template-columns:44px repeat(3,1fr);gap:6px;align-items:center;font-size:13px}
+.grid .h{color:var(--mut);text-align:center;font-size:12px}
+.cell{height:40px;border-radius:10px;border:2px solid var(--line);background:var(--card)}
+.cell.on{background:var(--p);border-color:var(--p)}
+.top{display:flex;justify-content:space-between;align-items:center;padding:12px 18px 4px}
+nav{display:flex;border-top:1px solid var(--line);background:var(--bg)}
+nav button{flex:1;padding:10px 0 12px;font-size:10.5px;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:2px;font-weight:600}
+nav button span{font-size:20px}
+nav button.on{color:var(--p)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 12px;scrollbar-width:none}
+.chip{padding:8px 14px;border-radius:99px;border:1.5px solid var(--line);white-space:nowrap;font-weight:600;font-size:14px}
+.chip.on{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.pc{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:16px;margin-bottom:14px;position:relative}
+.pc.best{border:2px solid var(--p);box-shadow:0 8px 30px color-mix(in srgb,var(--p) 25%,transparent)}
+.row{display:flex;gap:14px;align-items:center}
+.av{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:26px;flex:none}
+.pc h3{margin:0;font-size:20px}
+.meta{color:var(--mut);font-size:13px;margin-top:2px}
+.score{margin-left:auto;text-align:center;font-weight:900;font-size:22px;color:var(--p);line-height:1}
+.score small{display:block;font-size:10px;font-weight:600;color:var(--mut);margin-top:3px}
+.tag{display:inline-block;padding:5px 10px;border-radius:99px;font-size:12px;font-weight:600;background:var(--bg);border:1px solid var(--line);margin:8px 6px 0 0}
+.tag.m{background:var(--p);border-color:var(--p);color:#fff}
+.bio{margin:12px 0 6px;font-size:14px;line-height:1.4}
+.sched{font-size:13px;color:var(--mut);margin-bottom:12px}
+.sched b{color:var(--fg)}
+.badge{position:absolute;top:-10px;left:16px;background:linear-gradient(90deg,var(--p),var(--p2));color:#fff;font-size:11px;font-weight:800;padding:4px 10px;border-radius:99px;letter-spacing:.5px}
+.lock{border:2px dashed var(--p);border-radius:24px;padding:22px;text-align:center;margin-bottom:14px}
+.ov{position:fixed;inset:0;background:rgba(10,5,20,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px;color:#fff;z-index:9}
+.ov h2{font-size:34px;margin:16px 0 4px;background:linear-gradient(90deg,#c4b5fd,#e879f9);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ov .av{width:90px;height:90px;font-size:36px;border:3px solid #fff}
+.ov .pair{display:flex;gap:-10px}
+.ov button{margin-top:12px;width:100%;max-width:300px}
+.msg{max-width:78%;padding:10px 14px;border-radius:18px;margin:6px 0;font-size:15px;line-height:1.35}
+.msg.them{background:var(--card);border:1px solid var(--line);border-bottom-left-radius:4px}
+.msg.me{background:var(--p);color:#fff;margin-left:auto;border-bottom-right-radius:4px}
+.chrow{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);width:100%;text-align:left}
+.chrow .av{width:52px;height:52px;font-size:22px}
+.tier{border:2px solid var(--line);border-radius:20px;padding:16px;margin-bottom:12px}
+.tier.on{border-color:var(--p)}
+.tier h4{margin:0 0 4px;font-size:17px;display:flex;justify-content:space-between}
+.tier ul{margin:8px 0 12px;padding-left:18px;color:var(--mut);font-size:14px;line-height:1.5}
+.empty{text-align:center;color:var(--mut);padding:50px 20px}
+.send{display:flex;gap:8px;padding:10px 14px 12px;border-top:1px solid var(--line)}
+.send button{background:var(--p);color:#fff;border-radius:14px;padding:0 18px;font-weight:700}.chw{display:flex;flex-wrap:wrap;gap:8px}.chp{padding:10px 14px;border-radius:99px;border:2px solid var(--line);background:var(--card);font-weight:600;font-size:14px}.chp.on{background:var(--p);border-color:var(--p);color:#fff}.av.sm{width:40px;height:40px;font-size:18px}.acts2{display:flex;gap:8px;padding:8px 18px 0;flex-wrap:wrap}.acts2 .chp{padding:8px 12px;font-size:13px}.shd{position:fixed;inset:0;background:rgba(10,5,20,.7);display:flex;align-items:flex-end;justify-content:center;z-index:9}.sh{background:var(--bg);width:100%;max-width:480px;border-radius:24px 24px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom,0px));max-height:88%;overflow-y:auto}.ck{display:flex;gap:12px;align-items:center;width:100%;text-align:left;padding:12px;border:2px solid var(--line);border-radius:14px;margin-top:8px}.ck i{width:22px;height:22px;border-radius:7px;border:2px solid var(--line);display:grid;place-items:center;font-style:normal;color:#fff;font-size:14px;flex:none}.ck.on{border-color:var(--p)}.ck.on i{background:var(--p);border-color:var(--p)}.st{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:16px}.st div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 4px;text-align:center}.st b{display:block;font-size:20px;color:var(--p)}.st small{font-size:11px;color:var(--mut)}.bg2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.bd{border:2px solid var(--line);border-radius:18px;padding:14px 10px;text-align:center;opacity:.55;filter:grayscale(1)}.bd.on{opacity:1;filter:none;border-color:var(--p);background:color-mix(in srgb,var(--p) 12%,var(--card))}.bd .e{font-size:32px}.bd b{display:block;margin-top:4px;font-size:14px;color:var(--fg)}.bd small{display:block;color:var(--mut);font-size:12px;margin:2px 0 8px}.bd .bar{margin:0;height:4px}.bars{display:flex;gap:8px;align-items:flex-end;height:110px;margin:10px 0 4px}.bars div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%;align-items:center;font-size:11px;color:var(--mut)}.bars i{display:block;width:100%;background:linear-gradient(var(--p2),var(--p));border-radius:6px 6px 0 0;min-height:3px;margin-bottom:4px}.fr{display:flex;gap:8px;margin:8px 0}.stars{display:flex;justify-content:center;gap:6px;font-size:42px;margin:14px 0}.stars button{color:var(--p);line-height:1}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+var DAYS=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],BLK=[['m','Morning'],['d','Midday'],['e','Evening']];
+var GOALS=[['muscle','💪','Build muscle'],['weight','🔥','Lose weight'],['endurance','🏃','Endurance'],['flex','🧘','Flexibility'],['consistent','📅','Stay consistent'],['social','🤝','Meet people']];
+var ACTS0=[['lifting','🏋️','Lifting'],['running','👟','Running'],['hiking','🥾','Hiking'],['yoga','🧘','Yoga'],['volleyball','🏐','Volleyball'],['pickleball','🏓','Pickleball'],['other','⚽','Other sports']];
+var LEVELS=[['beginner','🌱','Beginner','Just getting started'],['intermediate','⚡','Intermediate','Train regularly'],['advanced','🔥','Advanced','Years of training']];
+var ACTS=ACTS0.slice(0,6).concat('basketball|🏀|Basketball;soccer|⚽|Soccer;tennis|🎾|Tennis;swimming|🏊|Swimming;cycling|🚴|Cycling;climbing|🧗|Climbing;boxing|🥊|Boxing;kickboxing|🦵|Kickboxing;bjj|🥋|Jiu-jitsu;martialarts|🥋|Martial arts;crossfit|🏋️|CrossFit;powerlifting|💪|Powerlifting;bootcamp|🪖|Boot camp;hiit|⚡|HIIT;pilates|🤸|Pilates;barre|🩰|Barre;spin|🚲|Spin;rowing|🚣|Rowing;dance|💃|Dance;zumba|🎶|Zumba;calisthenics|🤸|Calisthenics;trailrun|🌲|Trail running;walking|🚶|Walking;rucking|🎒|Rucking;skiing|⛷️|Skiing;snowboarding|🏂|Snowboarding;surfing|🏄|Surfing;paddleboarding|🛶|Paddleboarding;kayaking|🛶|Kayaking;golf|⛳|Golf;softball|🥎|Softball;baseball|⚾|Baseball;football|🏈|Football;flagfootball|🏈|Flag football;ultimate|🥏|Ultimate frisbee;badminton|🏸|Badminton;tabletennis|🏓|Table tennis;racquetball|🎾|Racquetball;iceskating|⛸️|Ice skating;rollerskating|🛼|Roller skating;skateboarding|🛹|Skateboarding;gymnastics|🤸|Gymnastics;hockey|🏒|Hockey;lacrosse|🥍|Lacrosse;rugby|🏉|Rugby;cricket|🏏|Cricket;sailing|⛵|Sailing;fencing|🤺|Fencing;archery|🏹|Archery;triathlon|🏊|Triathlon;obstacle|🧗|Obstacle racing'.split(';').map(function(s){return s.split('|')})).concat([ACTS0[6]]);
+var VEN=['Iron Works Gym','Pacific Fitness Club','Lakeside Yoga Studio','Summit Climbing Gym','Community Rec Center','Greenway Park','City Pickleball Courts','Harbor Track & Field'];
+var CHK=['Confirm the time with your partner','Pack water and a towel','Bring the right gear','Eat a light snack','Plan your warm-up'];
+var BD=[['🤝','First Connection','Connect with a partner','partners',1],['🦋','Social Butterfly','Connect with 5 partners','partners',5],['👥','Squad Goals','Connect with 10 partners','partners',10],['🎯','First Session','Check in to a session','sessions',1],['🔁','Regular','Complete 5 sessions','sessions',5],['🏅','Dedicated','Complete 15 sessions','sessions',15],['🏢','Gym Hopper','Visit 3 venues','gyms',3],['🗺️','Explorer','Visit 6 venues','gyms',6],['🎲','Multi-Sport','Try 3 activities','acts',3],['🌈','Renaissance','Try 8 activities','acts',8],['📍','Joiner','RSVP to an event','events',1],['🎉','Event Regular','RSVP to 5 events','events',5],['⭐','Good Teammate','Rate a partner','rated',1],['🌟','Trusted Reviewer','Rate 5 partners','rated',5],['📝','Tracker','Log 5 workouts','workouts',5],['⏱️','Century Club','Log 300 minutes','mins',300]];
+var EV=[['Lakefront Marathon','Marathon','🏅',['running'],'6m','Sun · 7:00 AM','Lakefront Park','Full and half options with pacers every mile.'],['Sunrise Run Club','Run club','👟',['running'],'1m','Tue · 6:30 AM','Greenway Park','Easy 5K, all paces welcome, coffee after.'],['Intramural Volleyball League','Intramural','🏐',['volleyball'],'3e','Thu · 6:30 PM','Community Rec Center','Co-ed league. Beginners welcome.'],['Pickleball Ladder Night','Intramural','🏓',['pickleball'],'2e','Wed · 6:00 PM','City Pickleball Courts','Weekly ladder with seeded rounds.'],['Puppy Yoga','Puppy yoga','🐶',['yoga'],'5m','Sat · 10:00 AM','Lakeside Yoga Studio','Flow with adoptable puppies. Cuteness guaranteed.'],['Lunchtime Vinyasa','Yoga class','🧘',['yoga'],'2d','Wed · 12:15 PM','Lakeside Yoga Studio','45 minute drop-in flow.'],['Saturday Summit Hike','Group hike','🥾',['hiking'],'5m','Sat · 8:00 AM','Cedar Ridge Trailhead','Moderate 6 mile loop with a big view.'],['Bouldering Social','Climbing night','🧗',['climbing'],'4e','Fri · 7:00 PM','Summit Climbing Gym','Intro lesson, then open climb.'],['Park Boot Camp','Boot camp','🪖',['bootcamp','hiit'],'0e','Mon · 6:00 PM','Greenway Park','Full-body circuits led by a coach.'],['Sunday Group Ride','Cycling','🚴',['cycling'],'6m','Sun · 8:00 AM','Harbor Trail','25 mile social ride, no drop.'],['Paddleboard and Chill','Water sports','🏄',['paddleboarding'],'6d','Sun · 1:00 PM','Marina Beach','Rentals included. Calm water, good people.'],['Dance Cardio Night','Dance fitness','💃',['dance','zumba'],'3e','Thu · 7:00 PM','Pacific Fitness Club','High-energy class. No experience needed.'],['Open Water Swim Meetup','Swim','🏊',['swimming','triathlon'],'5m','Sat · 7:30 AM','Marina Beach','Buddy swim with safety kayakers.'],['Sunday Ultimate Pickup','Pickup game','🥏',['ultimate'],'6d','Sun · 2:00 PM','Greenway Park','Casual pickup. Show up and play.'],['Trail Clean-Up Run','Plogging','♻️',['running','trailrun','hiking'],'6m','Sun · 9:00 AM','Cedar Ridge Trailhead','Run, pick up litter, make friends.']];
+var HUES=['#7c3aed','#a855f7','#6d28d9','#c026d3','#8b5cf6','#9333ea'];
+var P=[
+['Maya',27,'intermediate',['muscle','consistent'],['lifting','yoga'],'0e 2e 4e 5m','Lifts 4x a week and loves a good yoga cooldown. Looking for someone to keep me honest.'],
+['Jordan',31,'advanced',['endurance','weight'],['running','hiking'],'1m 3m 5m 6m','Training for a half marathon. Early mornings, big views, bad puns.'],
+['Priya',29,'beginner',['flex','consistent'],['yoga','pickleball'],'0d 2d 5m 6d','New to fitness and loving it. Lunch-break yoga and weekend pickleball.'],
+['Chris',34,'intermediate',['muscle','social'],['lifting','volleyball'],'1e 3e 4e 5d','Evening lifter, sand volleyball on weekends. Always up for a spot.'],
+['Sofia',26,'beginner',['weight','consistent'],['running','yoga'],'0m 2m 4m 6m','Building a morning routine, one run at a time.'],
+['Marcus',38,'advanced',['muscle'],['lifting'],'0e 1e 2e 3e','Powerlifter. Serious about form, relaxed about everything else.'],
+['Lena',33,'intermediate',['social','endurance'],['hiking','pickleball','volleyball'],'5m 5d 6m 6d 2e','Weekend warrior. Trails in the morning, pickleball in the afternoon.'],
+['Aiko',24,'intermediate',['flex','social'],['yoga','volleyball','other'],'1e 3e 6d','Climbing, yoga and volleyball. Happy to try anything once.'],
+['Dev',30,'beginner',['weight','social'],['pickleball','running','lifting'],'2e 4e 5m','Busy dad getting back in shape. Need a partner to show up with.'],
+['Ruth',41,'intermediate',['consistent','endurance'],['hiking','running'],'0m 3m 5m','Trail runner and early riser. Consistency is the goal.'],['Tyler',28,'intermediate',['social','endurance'],['basketball','soccer','running'],'1e 3e 6d','Pickup hoops and five-a-side. Show up ready to run.'],['Elena',32,'beginner',['flex','weight'],['pilates','barre','swimming'],'0m 2m 4d','Pilates and laps in the pool. Gentle, steady progress.'],['Omar',35,'advanced',['muscle','endurance'],['crossfit','climbing','boxing'],'0e 2e 4e 5m','CrossFit coach by day, climber by night.'],['Grace',25,'beginner',['social','consistent'],['tennis','cycling','dance'],'3e 5d 6m','Casual tennis, group rides and dance classes.'],['Noah',29,'intermediate',['endurance','social'],['hiking','climbing','kayaking','skiing'],'5m 5d 6m 6d','Outdoors every weekend, any season.'],['Zoe',27,'intermediate',['weight','muscle'],['hiit','lifting','spin'],'1m 3m 4m','Early HIIT and spin. Coffee after, always.']
+].map(function(a,i){return{id:i,n:a[0],age:a[1],lv:a[2],g:a[3],a:a[4],s:a[5].split(' '),bio:a[6],c:HUES[i%6]}});
+var S={step:0,name:'',goals:[],level:'',slots:[],acts:[],done:false,tier:'free',tab:'matches',filter:'all',conn:[],chats:{},chat:null,match:null,rate:{},sess:[],log:[],rsvp:[],prep:null};
+try{var sv=JSON.parse(localStorage.getItem('fmf')||'null');if(sv&&sv.done){S=Object.assign(S,sv,{chat:null,match:null,prep:null})}}catch(e){}
+function save(){try{localStorage.setItem('fmf',JSON.stringify(S))}catch(e){}}
+function $(s){return document.querySelector(s)}
+function sl(k){return DAYS[+k[0]]+' '+BLK.filter(function(b){return b[0]==k[1]})[0][1].toLowerCase()}
+function shared(p){return{a:p.a.filter(function(x){return S.acts.indexOf(x)>-1}),g:p.g.filter(function(x){return S.goals.indexOf(x)>-1}),s:p.s.filter(function(x){return S.slots.indexOf(x)>-1})}}
+function score(p){var h=shared(p),li=['beginner','intermediate','advanced'],d=Math.abs(li.indexOf(p.lv)-li.indexOf(S.level));
+var v=Math.min(1,h.a.length/Math.max(1,Math.min(S.acts.length,2)))*40+Math.min(1,h.g.length/Math.max(1,Math.min(S.goals.length,2)))*25+(d==0?15:d==1?8:0)+Math.min(1,h.s.length/Math.max(1,Math.min(S.slots.length,3)))*20;
+return Math.max(32,Math.min(99,Math.round(v)))}
+function ranked(){return P.map(function(p){return{p:p,sc:score(p)}}).sort(function(a,b){return b.sc-a.sc})}
+function av(p){return '<div class="av" style="background:linear-gradient(135deg,'+p.c+',#0b0b0f)">'+p.n[0]+'</div>'}
+var KB='<svg viewBox="0 0 32 32"><path d="M10 12a6 6 0 0 1 12 0" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/><circle cx="16" cy="21" r="8" fill="#7c3aed"/></svg>';
+function logo(){return '<div class="logo">'+KB+'Find My Fitness</div>'}
+function opt(a,v,e,t,sub,on){return '<button class="opt'+(on?' on':'')+'" data-a="'+a+'" data-v="'+v+'"><span class="e">'+e+'</span>'+t+(sub?'<small>'+sub+'</small>':'')+'</button>'}
+function tog(arr,v){var i=arr.indexOf(v);i>-1?arr.splice(i,1):arr.push(v)}
+function ok(){return S.step==1?S.goals.length:S.step==2?S.level:S.step==3?S.slots.length:S.step==4?S.acts.length:1}
+function survey(){var st=S.step,h='';
+var T=[['Welcome','Find your perfect match','Answer a few quick questions and we’ll rank the gym partners most compatible with you.'],['Goals','What are your fitness goals?','Pick all that apply.'],['Level','What’s your fitness level?','So we match you with someone at your pace.'],['Schedule','When can you work out?','Tap every time block that works for you.'],['Activities','What do you want to do?','Pick everything you’re into.'],['','','']][st];
+if(st==0)h='<div style="margin:30px 0 26px;font-size:30px">'+logo()+'</div><h1>'+T[1]+'</h1><p class="sub">'+T[2]+'</p><input class="txt" id="nm" placeholder="Your first name" value="'+S.name+'" maxlength="20">';
+else{h='<h1>'+T[1]+'</h1><p class="sub">'+T[2]+'</p>';
+if(st==1)h+='<div class="opts">'+GOALS.map(function(g){return opt('g',g[0],g[1],g[2],'',S.goals.indexOf(g[0])>-1)}).join('')+'</div>';
+if(st==2)h+='<div class="opts one">'+LEVELS.map(function(g){return opt('l',g[0],g[1],g[2],g[3],S.level==g[0])}).join('')+'</div>';
+if(st==3){h+='<div class="grid"><span></span>'+BLK.map(function(b){return '<span class="h">'+b[1]+'</span>'}).join('');
+DAYS.forEach(function(d,i){h+='<b>'+d+'</b>'+BLK.map(function(b){var k=i+b[0];return '<button class="cell'+(S.slots.indexOf(k)>-1?' on':'')+'" data-a="s" data-v="'+k+'" aria-label="'+d+' '+b[1]+'"></button>'}).join('')});h+='</div>'}
+if(st==4)h+='<div class="chw">'+ACTS.map(function(g){return '<button class="chp'+(S.acts.indexOf(g[0])>-1?' on':'')+'" data-a="ac" data-v="'+g[0]+'">'+g[1]+' '+g[2]+'</button>'}).join('')+'</div>'}
+return '<div style="padding:14px 18px 0">'+(st?'<div class="bar"><i style="width:'+(st/4*100)+'%"></i></div>':'')+'</div><div class="scroll">'+h+'</div><div class="foot">'+(st?'<button class="back" data-a="back">←</button>':'')+'<button class="cta p" data-a="next"'+(ok()?'':' disabled')+'>'+(st==4?'See my matches':st==0?'Get started':'Continue')+'</button></div>'}
+function card(r,i){var p=r.p,h=shared(p),c=S.conn.indexOf(p.id)>-1;
+return '<div class="pc'+(i==0?' best':'')+'">'+(i==0?'<div class="badge">★ BEST MATCH</div>':'')+'<div class="row">'+av(p)+'<div><h3>'+p.n+', '+p.age+'</h3><div class="meta">'+p.lv[0].toUpperCase()+p.lv.slice(1)+'</div></div><div class="score">'+r.sc+'%<small>MATCH</small></div></div>'
++'<div>'+p.a.map(function(a){var x=ACTS.filter(function(q){return q[0]==a})[0];return '<span class="tag'+(h.a.indexOf(a)>-1?' m':'')+'">'+x[1]+' '+x[2]+'</span>'}).join('')+'</div>'
++'<p class="bio">'+p.bio+'</p><div class="sched">'+(h.s.length?'📅 <b>'+h.s.length+' shared slot'+(h.s.length>1?'s':'')+'</b>: '+h.s.slice(0,3).map(sl).join(', '):'📅 No overlapping times yet')+'</div>'
++'<button class="cta '+(c?'':'p')+'" data-a="conn" data-v="'+p.id+'"'+(c?' disabled':'')+'>'+(c?'Connected ✓':'Connect')+'</button></div>'}
+function matches(){var all=ranked(),f=S.filter;
+if(f!='all')all=all.filter(function(r){return r.p.a.indexOf(f)>-1});
+var lim=S.tier=='free'?5:99,h='<div class="chips"><button class="chip'+(f=='all'?' on':'')+'" data-a="f" data-v="all">All</button>'+S.acts.map(function(a){var x=ACTS.filter(function(q){return q[0]==a})[0];return '<button class="chip'+(f==a?' on':'')+'" data-a="f" data-v="'+a+'">'+x[1]+' '+x[2]+'</button>'}).join('')+'</div>';
+h+=all.slice(0,lim).map(card).join('');
+if(all.length>lim)h+='<div class="lock"><div style="font-size:28px">🔒</div><b>'+(all.length-lim)+' more compatible partners</b><p class="sub" style="margin:6px 0 14px">Upgrade to Platinum to see more of your matches.</p><button class="cta p" data-a="tab" data-v="profile">View plans</button></div>';
+if(!all.length)h+='<div class="empty">No partners for this activity yet.</div>';
+return '<div class="top">'+logo()+'<span class="meta">Hi, '+(S.name||'there')+'</span></div><div class="scroll"><h1 style="font-size:24px">Your most compatible partners</h1><p class="sub">Ranked by goals, activities, level and schedule.</p>'+h+'</div>'}
+function chatsList(){var ids=Object.keys(S.chats),h='';
+if(!ids.length)h='<div class="empty"><div style="font-size:40px">💬</div><p>No chats yet. Connect with a partner and say hi.</p></div>';
+ids.forEach(function(id){var p=P[id],m=S.chats[id],l=m[m.length-1];h+='<button class="chrow" data-a="chat" data-v="'+id+'">'+av(p)+'<div><b>'+p.n+'</b><div class="meta">'+l.t.slice(0,44)+'</div></div></button>'});
+return '<div class="top"><h1 style="font-size:24px;margin:0">Chats</h1></div><div class="scroll">'+h+'</div>'}
+function chatView(){var p=P[S.chat],m=S.chats[S.chat];
+return '<div class="top" style="border-bottom:1px solid var(--line);padding-bottom:10px;gap:12px;justify-content:flex-start"><button data-a="closechat" style="font-size:22px">←</button><div class="row" style="gap:10px">'+av(p).replace('class="av"','class="av sm"')+'<b>'+p.n+'</b></div></div><div class="acts2"><button class="chp" data-a="plan">📋 Plan session</button><button class="chp" data-a="rate">'+(S.rate[S.chat]?'★ '+S.rate[S.chat]+'/5':'⭐ Rate partner')+'</button></div><div class="scroll" id="sc">'+m.map(function(x){return '<div class="msg '+(x.me?'me':'them')+'">'+x.t+'</div>'}).join('')+'</div><div class="send"><input class="txt" id="msg" placeholder="Message '+p.n+'" maxlength="200"><button data-a="send">Send</button></div>'}
+function profile(){var T=[['free','Free','$0',['Top 5 compatible partners','Survey-based matching','In-app chat']],['platinum','Platinum','$10/mo',['More access to compatible partners','Local gyms and studios','Group activities']],['diamond','Diamond','$15/mo',['Everything in Platinum','Exclusive trainers','Gym partner perks']]];
+return '<div class="top"><h1 style="font-size:24px;margin:0">Profile</h1></div><div class="scroll"><div class="pc"><b style="font-size:18px">'+(S.name||'You')+'</b><div class="meta">'+S.level+' · '+S.acts.length+' activities · '+S.slots.length+' time slots</div><button class="cta" style="margin-top:14px" data-a="redo">Retake survey</button></div><h3>Plans</h3><p class="sub">Prototype only. No real payments.</p>'
++T.map(function(t){return '<div class="tier'+(S.tier==t[0]?' on':'')+'"><h4>'+t[1]+'<span>'+t[2]+'</span></h4><ul>'+t[3].map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul><button class="cta '+(S.tier==t[0]?'':'p')+'" data-a="tier" data-v="'+t[0]+'"'+(S.tier==t[0]?' disabled':'')+'>'+(S.tier==t[0]?'Current plan':'Switch to '+t[1])+'</button></div>'}).join('')+'</div>'}
+function nav(){var T=[['matches','🔥','Matches'],['events','📍','Events'],['chats','💬','Chats'],['progress','📈','Progress'],['badges','🏆','Badges'],['profile','👤','Profile']];return '<nav>'+T.map(function(t){return '<button class="'+(S.tab==t[0]?'on':'')+'" data-a="tab" data-v="'+t[0]+'"><span>'+t[1]+'</span>'+t[2]+'</button>'}).join('')+'</nav>'}
+function ovl(){var p=P[S.match];return '<div class="ov"><div style="font-size:40px">🎉</div><h2>It’s a Match!</h2><p>You and '+p.n+' are ready to train together.</p>'+av(p)+'<button class="cta p" data-a="chat" data-v="'+p.id+'">Say hi</button><button class="cta" style="background:#fff;color:#000" data-a="closem">Keep browsing</button></div>'}
+function fmt(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+function uq(a){return a.filter(function(x,i){return a.indexOf(x)==i})}
+function aLab(id){var x=ACTS.filter(function(q){return q[0]==id})[0];return x?x[1]+' '+x[2]:id}
+function evs(){return EV.map(function(e,i){var s=e[3].some(function(a){return S.acts.indexOf(a)>-1}),f=S.slots.indexOf(e[4])>-1;return{e:e,i:i,f:f,sc:(s?60:0)+(f?30:0)}}).sort(function(a,b){return b.sc-a.sc})}
+function events(){return `<div class='top'>${logo()}</div><div class='scroll'><h1 style='font-size:24px'>Local events</h1><p class='sub'>Marathons, clubs, classes and more, ranked for your activities and schedule.</p>`+evs().map(function(r){var e=r.e,g=S.rsvp.indexOf(r.i)>-1;return `<div class='pc'><div class='row'><div class='av' style='background:linear-gradient(135deg,${HUES[r.i%6]},#0b0b0f);font-size:28px'>${e[2]}</div><div><h3 style='font-size:18px'>${e[0]}</h3><div class='meta'>${e[1]}</div></div></div><p class='bio'>${e[7]}</p><div class='sched'>📅 <b>${e[5]}</b> · 📍 ${e[6]}${r.f?'<br>✅ Fits your schedule':''}</div><div style='margin-bottom:12px'>${e[3].map(function(a){return `<span class='tag${S.acts.indexOf(a)>-1?' m':''}' style='margin-top:0'>${aLab(a)}</span>`}).join('')}</div><button class='cta${g?'':' p'}' data-a='rsvp' data-v='${r.i}'>${g?'Going ✓':'Join'}</button></div>`}).join('')+'</div>'+''}
+function stats(){var L=S.log;return{partners:S.conn.length,sessions:S.sess.length,gyms:uq(S.sess.map(function(x){return x.v})).length,acts:uq(L.map(function(x){return x.a})).length,events:S.rsvp.length,rated:Object.keys(S.rate).length,workouts:L.length,mins:L.reduce(function(a,x){return a+x.min},0)}}
+function badges(){var s=stats(),n=0,h=BD.map(function(b){var v=s[b[3]],on=v>=b[4];if(on)n++;return `<div class='bd${on?' on':''}'><div class='e'>${b[0]}</div><b>${b[1]}</b><small>${b[2]}</small><div class='bar'><i style='width:${Math.min(100,v/b[4]*100)}%'></i></div><small style='margin:4px 0 0'>${Math.min(v,b[4])}/${b[4]}</small></div>`}).join('');return `<div class='top'>${logo()}</div><div class='scroll'><h1 style='font-size:24px'>Badges</h1><p class='sub'>${n} of ${BD.length} earned. Keep showing up.</p><div class='st'><div><b>${s.partners}</b><small>Partners</small></div><div><b>${s.sessions}</b><small>Sessions</small></div><div><b>${s.gyms}</b><small>Venues</small></div><div><b>${s.acts}</b><small>Activities</small></div></div><div class='bg2'>${h}</div></div>`}
+function progress(){var L=S.log,days=[],i;for(i=6;i>=0;i--){var d=new Date();d.setDate(d.getDate()-i);days.push(d)}
+var m=days.map(function(d){var k=fmt(d);return L.filter(function(x){return x.d==k}).reduce(function(a,x){return a+x.min},0)}),mx=Math.max.apply(null,m.concat([30])),wk=m.reduce(function(a,b){return a+b},0);
+var ds=L.map(function(x){return x.d}),stk=0,c=new Date();if(ds.indexOf(fmt(c))<0)c.setDate(c.getDate()-1);while(ds.indexOf(fmt(c))>-1){stk++;c.setDate(c.getDate()-1)}
+var W=L.filter(function(x){return x.w}),sp='';
+if(W.length>1){var ws=W.map(function(x){return x.w}),lo=Math.min.apply(null,ws),r=(Math.max.apply(null,ws)-lo)||1;sp=`<svg viewBox='0 0 300 70' style='width:100%;height:70px;margin-top:8px'><polyline fill='none' stroke='#7c3aed' stroke-width='3' stroke-linejoin='round' points='${ws.map(function(w,j){return (j/(ws.length-1)*290+5)+','+(62-(w-lo)/r*54)}).join(' ')}'/></svg>`}
+var opts=(S.acts.length?S.acts:ACTS.map(function(a){return a[0]})).map(function(a){return `<option value='${a}'>${aLab(a)}</option>`}).join('');
+var lw=W.length?W[W.length-1].w:0,df=W.length>1?lw-W[0].w:0;
+return `<div class='top'>${logo()}</div><div class='scroll'><h1 style='font-size:24px'>Progress</h1><p class='sub'>Log workouts and watch the work add up.</p><div class='st'><div><b>${L.length}</b><small>Workouts</small></div><div><b>${stats().mins}</b><small>Minutes</small></div><div><b>${stk}</b><small>Day streak</small></div><div><b>${wk}</b><small>Min this wk</small></div></div><div class='pc'><b>Last 7 days</b><div class='bars'>${m.map(function(v,j){return `<div><i style='height:${Math.round(v/mx*80)}px'></i>${'SMTWTFS'[days[j].getDay()]}</div>`}).join('')}</div></div><div class='pc'><b>Log a workout</b><div class='fr'><select class='txt' id='la'>${opts}</select></div><div class='fr'><input class='txt' id='lm' type='number' inputmode='numeric' placeholder='Minutes' value='45'><input class='txt' id='lw' type='number' inputmode='decimal' placeholder='Weight (lb)'></div><button class='cta p' data-a='lg'>Save workout</button></div>${W.length?`<div class='pc'><b>Body weight</b> <span class='meta'>${lw} lb${W.length>1?' · '+(df>0?'+':'')+df.toFixed(1)+' since start':''}</span>${sp}</div>`:''}<h3>Recent</h3>${L.length?L.slice(-6).reverse().map(function(x){return `<div class='chrow' style='cursor:default'><div><b>${aLab(x.a)}</b><div class='meta'>${x.d} · ${x.min} min${x.s?' · with a partner':''}</div></div></div>`}).join(''):`<div class='empty'>No workouts yet.</div>`}</div>`}
+function prepSheet(){var q=S.prep,p=P[S.chat];if(!p)return '';
+if(q.m=='rate')return `<div class='shd'><div class='sh'><h2 style='margin:0'>Rate ${p.n}</h2><p class='sub'>How was your experience as a partner?</p><div class='stars'>${[1,2,3,4,5].map(function(n){return `<button data-a='star' data-v='${n}'>${n<=q.r?'★':'☆'}</button>`}).join('')}</div><button class='cta p' data-a='rsub'${q.r?'':' disabled'}>Submit rating</button><button class='cta' style='margin-top:8px;background:var(--card);color:var(--fg)' data-a='close'>Cancel</button></div></div>`;
+var rdy=q.ven>-1&&q.c.length==CHK.length;
+return `<div class='shd'><div class='sh'><h2 style='margin:0'>Get ready with ${p.n}</h2><p class='sub'>Pick a spot, finish your prep list, then check in.</p><div class='chw'>${VEN.map(function(v,i){return `<button class='chp${q.ven==i?' on':''}' data-a='pv' data-v='${i}'>${v}</button>`}).join('')}</div>${CHK.map(function(c,i){var on=q.c.indexOf(i)>-1;return `<button class='ck${on?' on':''}' data-a='pc' data-v='${i}'><i>${on?'✓':''}</i>${c}</button>`}).join('')}<button class='cta p' style='margin-top:16px' data-a='go'${rdy?'':' disabled'}>Check in</button><button class='cta' style='margin-top:8px;background:var(--card);color:var(--fg)' data-a='close'>Cancel</button></div></div>`}
+function render(){var s=$('.scroll'),y=s?s.scrollTop:0,h;
+if(!S.done)h=survey();else if(S.chat!==null)h=chatView();else h=(S.tab=='matches'?matches():S.tab=='events'?events():S.tab=='chats'?chatsList():S.tab=='progress'?progress():S.tab=='badges'?badges():profile())+nav();
+$('#app').innerHTML=h+(S.match!==null?ovl():'')+(S.prep?prepSheet():'');
+s=$('.scroll');if(s){if(S.chat!==null)s.scrollTop=s.scrollHeight;else s.scrollTop=y}}
+document.addEventListener('input',function(e){if(e.target.id=='nm')S.name=e.target.value.trim()});
+document.addEventListener('keydown',function(e){if(e.key=='Enter'&&e.target.id=='msg')act('send')});
+document.addEventListener('click',function(e){var t=e.target.closest('[data-a]');if(t)act(t.dataset.a,t.dataset.v)});
+function act(a,v){
+if(a=='g')tog(S.goals,v);else if(a=='ac')tog(S.acts,v);else if(a=='s')tog(S.slots,v);else if(a=='l')S.level=v;
+else if(a=='next'){if(S.step==4){S.done=true;S.tab='matches';save()}else S.step++}
+else if(a=='back')S.step--;
+else if(a=='f')S.filter=v;else if(a=='tab'){S.tab=v}else if(a=='tier'){S.tier=v;save()}
+else if(a=='redo'){S.done=false;S.step=0}
+else if(a=='conn'){var id=+v;S.conn.push(id);render();setTimeout(function(){S.chats[id]=[{t:'Hey '+(S.name||'there')+'! Saw we match on '+shared(P[id]).a.map(function(x){return x}).join(' & ')+'. Want to set up a session?'}];S.match=id;save();render()},700);return}
+else if(a=='chat'){S.match=null;S.chat=+v;S.tab='chats'}
+else if(a=='closem')S.match=null;
+else if(a=='closechat')S.chat=null;
+else if(a=='plan')S.prep={m:'plan',ven:-1,c:[]};
+else if(a=='pv')S.prep.ven=+v;
+else if(a=='pc')tog(S.prep.c,+v);
+else if(a=='go'){if(S.prep.ven<0||S.prep.c.length<CHK.length)return;var pp=P[S.chat],ac=shared(pp).a[0]||pp.a[0],vn=VEN[S.prep.ven];S.sess.push({p:S.chat,v:vn,a:ac,d:fmt(new Date())});S.log.push({a:ac,min:60,d:fmt(new Date()),s:1});S.chats[S.chat].push({me:1,t:'✅ Checked in at '+vn+'. Ready to go!'});S.prep=null;save()}
+else if(a=='rate')S.prep={m:'rate',r:S.rate[S.chat]||0};
+else if(a=='star')S.prep.r=+v;
+else if(a=='rsub'){if(S.prep.r){S.rate[S.chat]=S.prep.r;S.prep=null;save()}}
+else if(a=='close')S.prep=null;
+else if(a=='rsvp'){tog(S.rsvp,+v);save()}
+else if(a=='lg'){var mn=parseInt($('#lm').value,10),wv=parseFloat($('#lw').value);if(!(mn>0))return;S.log.push({a:$('#la').value,min:mn,w:wv>0?wv:0,d:fmt(new Date())});save()}
+else if(a=='send'){var i=$('#msg'),x=i&&i.value.trim();if(!x)return;var c=S.chat;S.chats[c].push({me:1,t:x});save();render();$('#msg').focus();
+setTimeout(function(){var R=['Sounds great! 💪','I’m in. What time works?','Perfect, see you there!','Love it. Let’s do it.'];S.chats[c].push({t:R[Math.floor(Math.random()*R.length)]});save();if(S.chat===c){render()}},1000);return}
+render()}
+render();
+</script>
+</body>
+</html>
